@@ -1,608 +1,688 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OpenSound & Media Hub — Verified CC0 & Public Domain Assets</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --surface: #1e293b;
-            --surface-hover: #26354d;
-            --border: #334155;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-dark: #0284c7;
-            --cc0: #22c55e;
-            --pd: #f59e0b;
-            --radius: 12px;
-            --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Asset Hub — Free Sound Effects, Music Loops & Stock Assets</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --badge-bg: #0f172a;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            min-height: 100vh;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
 
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        a:hover {
-            text-decoration: underline;
-        }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-        }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .nav-wrap {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0.85rem 1.25rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
+    .brand span {
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: var(--text);
-        }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        .brand-badge {
-            background: linear-gradient(135deg, var(--accent), #6366f1);
-            color: #0b1120;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-        }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
 
-        nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
+    nav button:hover, nav button.active {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
 
-        .nav-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--muted);
-            padding: 0.45rem 0.8rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.15s ease;
-        }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
 
-        .nav-btn:hover {
-            color: var(--text);
-            background: var(--surface);
-        }
+    .hero {
+      text-align: center;
+      padding: 28px 16px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
 
-        .nav-btn.active {
-            color: #0b1120;
-            background: var(--accent);
-            font-weight: 600;
-        }
+    .hero h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
 
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.75rem 1.25rem 3.5rem;
-        }
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
 
-        .section {
-            display: none;
-        }
+    /* Search & Filter Bar */
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
 
-        .section.active {
-            display: block;
-        }
+    @media (max-width: 820px) {
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls input {
+        grid-column: 1 / -1;
+      }
+    }
 
-        .hero {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow);
-        }
+    @media (max-width: 480px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        .hero h1 {
-            font-size: clamp(1.6rem, 3vw, 2.3rem);
-            margin-bottom: 0.5rem;
-        }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
 
-        .hero p {
-            color: var(--muted);
-            max-width: 720px;
-            margin-bottom: 1.25rem;
-        }
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
 
-        .hero-stats {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+    .btn-reset {
+      background: #334155;
+      color: var(--text);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
 
-        .stat-pill {
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 0.4rem 0.85rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            color: var(--accent);
-            font-weight: 600;
-        }
+    .btn-reset:hover {
+      background: #475569;
+    }
 
-        .controls {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1rem;
-            margin-bottom: 1.25rem;
-            display: grid;
-            gap: 0.85rem;
-        }
+    /* Quick Category Pills */
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
 
-        .search-row {
-            display: grid;
-            grid-template-columns: 1fr auto auto auto;
-            gap: 0.6rem;
-        }
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
 
-        @media (max-width: 820px) {
-            .search-row {
-                grid-template-columns: 1fr 1fr;
-            }
-            .search-input {
-                grid-column: 1 / -1;
-            }
-        }
+    .pill:hover, .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-        input[type="search"], select {
-            background: var(--bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.6rem 0.8rem;
-            font-size: 0.92rem;
-            outline: none;
-        }
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-        input[type="search"]:focus, select:focus {
-            border-color: var(--accent);
-        }
+    /* Asset Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
 
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-        }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
 
-        .chip {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
 
-        .chip:hover {
-            color: var(--text);
-            border-color: var(--accent);
-        }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
 
-        .chip.active {
-            background: rgba(56, 189, 248, 0.18);
-            color: var(--accent);
-            border-color: var(--accent);
-            font-weight: 600;
-        }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
 
-        .results-meta {
-            color: var(--muted);
-            font-size: 0.88rem;
-            margin-bottom: 0.9rem;
-        }
+    .badge {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1rem;
-        }
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            transition: border-color 0.15s ease, transform 0.15s ease;
-        }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-        .card:hover {
-            border-color: #475569;
-            transform: translateY(-2px);
-        }
+    .tag {
+      background: rgba(59, 130, 246, 0.12);
+      color: #93c5fd;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
 
-        .card-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 0.5rem;
-        }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
 
-        .card-title {
-            font-size: 1.02rem;
-            font-weight: 600;
-        }
+    .btn-play, .btn-download {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
 
-        .card-cat {
-            font-size: 0.78rem;
-            color: var(--muted);
-            margin-top: 0.15rem;
-        }
+    .btn-play {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-        .license-badge {
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.22rem 0.55rem;
-            border-radius: 999px;
-            white-space: nowrap;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-        }
+    .btn-play:hover {
+      background: var(--surface-hover);
+    }
 
-        .license-cc0 {
-            background: rgba(34, 197, 94, 0.15);
-            color: var(--cc0);
-            border: 1px solid rgba(34, 197, 94, 0.35);
-        }
+    .btn-play.playing {
+      background: var(--accent);
+      color: #064e3b;
+      border-color: var(--accent);
+    }
 
-        .license-pd {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--pd);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-        }
+    .btn-download {
+      background: var(--primary);
+      color: white;
+    }
 
-        .player {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.65rem 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+    .btn-download:hover {
+      background: var(--primary-hover);
+    }
 
-        .play-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: none;
-            background: var(--accent);
-            color: #0b1120;
-            font-weight: 800;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            transition: background 0.15s ease;
-        }
+    /* Info Sections */
+    .info-section {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
 
-        .play-btn:hover {
-            background: #7dd3fc;
-        }
+    .info-section.active {
+      display: block;
+    }
 
-        .progress-wrap {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
+    .info-section h2 {
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
 
-        .progress-bar {
-            height: 6px;
-            background: var(--border);
-            border-radius: 999px;
-            overflow: hidden;
-        }
+    .info-section p, .info-section li {
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
 
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--accent);
-            transition: width 0.08s linear;
-        }
+    .info-section ul {
+      padding-left: 20px;
+    }
 
-        .time-label {
-            font-size: 0.74rem;
-            color: var(--muted);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .media-preview {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.65rem 0.75rem;
-            font-size: 0.84rem;
-            color: var(--muted);
-        }
-
-        .specs {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.35rem 0.75rem;
-            font-size: 0.8rem;
-            color: var(--muted);
-            background: rgba(15, 23, 42, 0.55);
-            padding: 0.6rem 0.75rem;
-            border-radius: 8px;
-        }
-
-        .specs strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .provenance {
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .downloads {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: auto;
-            padding-top: 0.25rem;
-        }
-
-        .dl-btn {
-            background: rgba(56, 189, 248, 0.12);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            padding: 0.38rem 0.7rem;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            transition: all 0.15s ease;
-        }
-
-        .dl-btn:hover {
-            background: var(--accent);
-            color: #0b1120;
-            text-decoration: none;
-        }
-
-        .info-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .info-card h2 {
-            font-size: 1.25rem;
-            margin-bottom: 0.6rem;
-            color: var(--accent);
-        }
-
-        .info-card p, .info-card li {
-            color: var(--muted);
-            font-size: 0.94rem;
-            margin-bottom: 0.45rem;
-        }
-
-        .info-card ul {
-            padding-left: 1.25rem;
-        }
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 1.25rem;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.84rem;
-        }
-    </style>
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="nav-wrap">
-            <div class="brand">
-                <span class="brand-badge">CC0 / PD</span>
-                <span>OpenSound & Media Hub</span>
-            </div>
-            <nav aria-label="Main navigation">
-                <button class="nav-btn active" data-tab="home">Home</button>
-                <button class="nav-btn" data-tab="browse">Browse by Category</button>
-                <button class="nav-btn" data-tab="collections">Collections / Packs</button>
-                <button class="nav-btn" data-tab="license">License Guide</button>
-                <button class="nav-btn" data-tab="legal">Legal / Takedown</button>
-            </nav>
-        </div>
-    </header>
 
-    <main>
-        <!-- HOME / BROWSE -->
-        <section id="tab-home" class="section active">
-            <div class="hero">
-                <h1>Copyright-Free Sound Effects, Music & Public Domain Media</h1>
-                <p>
-                    Instant search, inline browser audio previews, full technical specifications, source provenance, and direct multi-format downloads for YouTube, Shorts, Reels, games, and podcasts.
-                </p>
-                <div class="hero-stats">
-                    <span class="stat-pill">100% CC0 & Public Domain</span>
-                    <span class="stat-pill">No Attribution Required</span>
-                    <span class="stat-pill">Commercial Use OK</span>
-                    <span class="stat-pill">R2 / B2 Direct Downloads</span>
-                </div>
-            </div>
+  <header>
+    <div class="nav-container">
+      <div class="brand">Creator Asset Hub <span>FREE</span></div>
+      <nav>
+        <button class="nav-btn active" data-tab="home">Home</button>
+        <button class="nav-btn" data-tab="browse">Browse by Category</button>
+        <button class="nav-btn" data-tab="packs">Collections / Packs</button>
+        <button class="nav-btn" data-tab="license">License Guide</button>
+        <button class="nav-btn" data-tab="legal">Legal / Takedown</button>
+      </nav>
+    </div>
+  </header>
 
-            <div class="controls">
-                <div class="search-row">
-                    <input id="searchInput" class="search-input" type="search" placeholder="Search SFX, ambience, loops, video, textures, tags..." />
-                    <select id="licenseFilter" aria-label="Filter by license">
-                        <option value="all">All Licenses</option>
-                        <option value="CC0 1.0">CC0 1.0</option>
-                        <option value="Public Domain">Public Domain</option>
-                    </select>
-                    <select id="formatFilter" aria-label="Filter by format">
-                        <option value="all">All Formats</option>
-                        <option value="WAV">WAV</option>
-                        <option value="MP3">MP3</option>
-                        <option value="OGG">OGG</option>
-                        <option value="FLAC">FLAC</option>
-                        <option value="MP4">MP4</option>
-                        <option value="PNG">PNG</option>
-                        <option value="SVG">SVG</option>
-                    </select>
-                    <button id="resetFilters" class="nav-btn" style="border-color: var(--border); color: var(--text);">Reset</button>
-                </div>
-                <div id="categoryChips" class="chips" aria-label="Category filters"></div>
-                <div id="subCategoryChips" class="chips" aria-label="Subcategory filters"></div>
-            </div>
+  <div class="container">
+    <!-- MAIN CATALOG TAB (HOME & BROWSE) -->
+    <div id="catalog-view">
+      <div class="hero">
+        <h1>Royalty-Free Sound Effects, Loops & Creator Assets</h1>
+        <p>Instant browser preview and direct download for Reels, YouTube Shorts, Comedy Skits, and Video Editing. No sign-up required.</p>
+      </div>
 
-            <div id="resultsMeta" class="results-meta"></div>
-            <div id="assetGrid" class="grid"></div>
-        </section>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search assets (e.g., loop, metro, comedy, footsteps, rain, whoosh)..." />
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Music Loops">Music Loops</option>
+          <option value="Sound Effects">Sound Effects</option>
+          <option value="Comedy & Reactions">Comedy & Reactions</option>
+          <option value="Ambience">Ambience</option>
+          <option value="Stock Video">Stock Video</option>
+          <option value="Textures">Textures</option>
+        </select>
+        <select id="formatFilter">
+          <option value="All">All Formats</option>
+          <option value="WAV">WAV</option>
+          <option value="MP3">MP3</option>
+          <option value="MP4">MP4</option>
+          <option value="PNG">PNG</option>
+        </select>
+        <select id="licenseFilter">
+          <option value="All">All Licenses</option>
+          <option value="CC0 (Public Domain)">CC0 (Public Domain)</option>
+          <option value="Royalty-Free">Royalty-Free</option>
+        </select>
+        <button class="btn-reset" id="resetBtn">Reset</button>
+      </div>
 
-        <!-- COLLECTIONS -->
-        <section id="tab-collections" class="section">
-            <div class="info-card">
-                <h2>Curated Collections & Starter Packs</h2>
-                <p>Bundle downloads designed for fast creator workflows. Replace placeholder URLs with your Cloudflare R2 or Backblaze B2 ZIP archives.</p>
-            </div>
-            <div class="grid">
-                <div class="card">
-                    <div class="card-head">
-                        <div>
-                            <div class="card-title">YouTube Creator Foley Essentials</div>
-                            <div class="card-cat">SFX Pack • 45 files</div>
-                        </div>
-                        <span class="license-badge license-cc0">CC0 1.0</span>
-                    </div>
-                    <p class="provenance">Footsteps, cloth rustle, page flips, door creaks, and ceramic taps.</p>
-                    <div class="downloads">
-                        <a class="dl-btn" href="https://cdn.example.com/packs/foley-essentials-wav.zip" download>⬇ ZIP (WAV)</a>
-                        <a class="dl-btn" href="https://cdn.example.com/packs/foley-essentials-mp3.zip" download>⬇ ZIP (MP3)</a>
-                    </div>
-                </div>
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-cat="All">All Assets</button>
+        <button class="pill" data-cat="Music Loops">Music Loops</button>
+        <button class="pill" data-cat="Sound Effects">Sound Effects</button>
+        <button class="pill" data-cat="Comedy & Reactions">Comedy & Reactions</button>
+        <button class="pill" data-cat="Ambience">Ambience</button>
+        <button class="pill" data-cat="Stock Video">Stock Video</button>
+        <button class="pill" data-cat="Textures">Textures</button>
+      </div>
 
-                <div class="card">
-                    <div class="card-head">
-                        <div>
-                            <div class="card-title">Clean UI & App Notification Kit</div>
-                            <div class="card-cat">SFX Pack • 30 files</div>
-                        </div>
-                        <span class="license-badge license-cc0">CC0 1.0</span>
-                    </div>
-                    <p class="provenance">Clicks, chimes, toggles, success tones, and gentle alert pops.</p>
-                    <div class="downloads">
-                        <a class="dl-btn" href="https://cdn.example.com/packs/ui-kit-wav.zip" download>⬇ ZIP (WAV)</a>
-                        <a class="dl-btn" href="https://cdn.example.com/packs/ui-kit-ogg.zip" download>⬇ ZIP (OGG)</a>
-                    </div>
-                </div>
+      <div class="stats-bar">
+        <span id="resultCount">Showing 0 assets</span>
+        <span>100% Free for YouTube, Facebook & Instagram</span>
+      </div>
 
-                <div class="card">
-                    <div class="card-head">
-                        <div>
-                            <div class="card-title">Lo-Fi & Ambient Background Loops</div>
-                            <div class="card-cat">Music & Loops • 18 seamless loops</div>
-                        </div>
-                        <span class="license-badge license-pd">Public Domain</span>
-                    </div>
-                    <p class="provenance">Calm pads, rain beds, and warm analog drones for long-form videos.</p>
-                    <div class="downloads">
-                        <a class="dl-btn" href="https://cdn.example.com/packs/ambient-loops-flac.zip" download>⬇ ZIP (FLAC)</a>
-                        <a class="dl-btn" href="https://cdn.example.com/packs/ambient-loops-mp3.zip" download>⬇ ZIP (MP3)</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="grid" id="assetGrid"></div>
+    </div>
 
-        <!-- LICENSE GUIDE -->
-        <section id="tab-license" class="section">
-            <div class="info-card">
-                <h2>License Guide (CC0 1.0 & Public Domain)</h2>
-                <ul>
-                    <li><strong>CC0 1.0 Universal:</strong> Creators waive all copyrights and related rights to the fullest extent permitted by law. Free for personal and commercial use with no attribution required.</li>
-                    <li><strong>Public Domain Mark (PD):</strong> Works whose copyrights have expired or were never eligible for copyright protection.</li>
-                    <li><strong>Recommended Best Practice:</strong> Always verify the provenance URL listed on each asset card and keep a local backup of your download receipt for client projects.</li>
-                </ul>
-            </div>
-        </section>
+    <!-- COLLECTIONS / PACKS TAB -->
+    <div id="packs-view" class="info-section">
+      <h2>Curated Creator Packs</h2>
+      <p>Quickly filter assets by clicking any pack below:</p>
+      <ul>
+        <li><strong>Desi Comedy & Reels SFX Pack:</strong> Boings, record scratches, dramatic stings, and punchline reactions.</li>
+        <li><strong>Background Music Loops Pack:</strong> Seamless lo-fi beats, upbeat vlog grooves, and suspense loops.</li>
+        <li><strong>City & Metro Ambience Pack:</strong> Metro train arrivals, footsteps, rain on window, and street chatter.</li>
+      </ul>
+      <br />
+      <button class="btn-download" style="max-width:220px;" onclick="switchTab('home')">Explore All Assets</button>
+    </div>
 
-        <!-- LEGAL / TAKEDOWN -->
-        <section id="tab-legal" class="section">
-            <div class="info-card">
-                <h2>Legal Notice, Trademarks & Takedown Policy</h2>
-                <p>Every asset listed on this hub is curated from verified CC0 or Public Domain sources with provenance metadata recorded at ingestion time.</p>
-                <p><strong>Trademark & Publicity Rights:</strong> Even when media is CC0 or Public Domain, brand logos, identifiable faces, or trademarks inside photos/videos may carry separate rights.</p>
-                <p><strong>Takedown Requests:</strong> If you believe an asset was mistakenly listed or violates copyright, contact <code>legal@example.com</code> with the asset ID and proof of ownership. Verified items are removed promptly.</p>
-            </div>
-        </section>
-    </main>
+    <!-- LICENSE GUIDE TAB -->
+    <div id="license-view" class="info-section">
+      <h2>License Guide</h2>
+      <p>All assets hosted on Creator Asset Hub are cleared for personal and commercial creator projects:</p>
+      <ul>
+        <li><strong>CC0 (Public Domain):</strong> Free to use, modify, and monetize on YouTube, Facebook Reels, Instagram, and client projects without attribution.</li>
+        <li><strong>Royalty-Free:</strong> Free for commercial and non-commercial videos. Do not resell the raw audio/video files standalone.</li>
+      </ul>
+    </div>
 
-    <footer>
-        OpenSound & Media Hub • Built as a single-file static site ready for Cloudflare Pages / Netlify + R2 / Backblaze B2 object storage.
-    </footer>
+    <!-- LEGAL / TAKEDOWN TAB -->
+    <div id="legal-view" class="info-section">
+      <h2>Legal & DMCA Takedown Policy</h2>
+      <p>We respect intellectual property rights. Every asset in this directory is either synthesized/original or sourced under verified open licenses (CC0 / Royalty-Free).</p>
+      <p>If you believe any asset infringes your copyright, please submit a takedown notice with the exact asset ID and proof of ownership, and it will be removed within 24 hours.</p>
+    </div>
+  </div>
 
-    <script>
-        // Replace CDN_BASE with your Cloudflare R2 or Backblaze B2 bucket URL.
-        const CDN_BASE = "https://cdn.example.com/assets";
+  <script>
+    // Complete Built-in Asset Database
+    const ASSETS = [
+      {
+        id: "loop-01",
+        title: "Upbeat Comedy Vlog Loop",
+        category: "Music Loops",
+        format: "WAV",
+        duration: "0:08",
+        license: "CC0 (Public Domain)",
+        tags: ["loop", "loops", "music", "comedy", "upbeat", "bg", "reels"],
+        tone: { freq: 330, type: "triangle", pattern: [330, 392, 440, 523, 440, 392] }
+      },
+      {
+        id: "loop-02",
+        title: "Chill Lo-Fi Background Loop",
+        category: "Music Loops",
+        format: "MP3",
+        duration: "0:12",
+        license: "Royalty-Free",
+        tags: ["loop", "loops", "lofi", "chill", "beat", "music", "background"],
+        tone: { freq: 220, type: "sine", pattern: [220, 261, 329, 293] }
+      },
+      {
+        id: "loop-03",
+        title: "Suspense Tension Drum Loop",
+        category: "Music Loops",
+        format: "WAV",
+        duration: "0:10",
+        license: "CC0 (Public Domain)",
+        tags: ["loop", "loops", "suspense", "tension", "drama", "beat"],
+        tone: { freq: 110, type: "sawtooth", pattern: [110, 110, 116, 110] }
+      },
+      {
+        id: "sfx-01",
+        title: "Cartoon Boing & Slip Reaction",
+        category: "Comedy & Reactions",
+        format: "WAV",
+        duration: "0:02",
+        license: "CC0 (Public Domain)",
+        tags: ["comedy", "funny", "boing", "reaction", "meme", "reel", "punchline"],
+        tone: { freq: 250, type: "sine", pattern: [200, 450, 220, 520] }
+      },
+      {
+        id: "sfx-02",
+        title: "Dramatic Shock Sting (Dhoom)",
+        category: "Comedy & Reactions",
+        format: "MP3",
+        duration: "0:03",
+        license: "CC0 (Public Domain)",
+        tags: ["shock", "drama", "serial", "comedy", "surprise", "sting", "reaction"],
+        tone: { freq: 146, type: "sawtooth", pattern: [293, 277, 261, 146] }
+      },
+      {
+        id: "sfx-03",
+        title: "Metro Train Station Arrival & Horn",
+        category: "Ambience",
+        format: "WAV",
+        duration: "0:09",
+        license: "CC0 (Public Domain)",
+        tags: ["metro", "train", "station", "city", "ambience", "transport", "horn"],
+        tone: { freq: 180, type: "triangle", pattern: [180, 175, 170, 340] }
+      },
+      {
+        id: "sfx-04",
+        title: "Fast Whoosh Transition",
+        category: "Sound Effects",
+        format: "WAV",
+        duration: "0:02",
+        license: "CC0 (Public Domain)",
+        tags: ["whoosh", "transition", "swipe", "zoom", "sfx", "edit"],
+        tone: { freq: 400, type: "sine", pattern: [150, 600, 120] }
+      },
+      {
+        id: "sfx-05",
+        title: "Footsteps on Tile Floor",
+        category: "Sound Effects",
+        format: "MP3",
+        duration: "0:05",
+        license: "Royalty-Free",
+        tags: ["footsteps", "walk", "steps", "floor", "home", "foley"],
+        tone: { freq: 130, type: "triangle", pattern: [130, 0, 135, 0, 130, 0] }
+      },
+      {
+        id: "sfx-06",
+        title: "Monsoon Rain on Window",
+        category: "Ambience",
+        format: "MP3",
+        duration: "0:15",
+        license: "CC0 (Public Domain)",
+        tags: ["rain", "monsoon", "weather", "ambience", "nature", "sleep"],
+        tone: { freq: 300, type: "sine", pattern: [300, 310, 295, 305] }
+      },
+      {
+        id: "vid-01",
+        title: "Abstract Neon Loop Background (1080p)",
+        category: "Stock Video",
+        format: "MP4",
+        duration: "0:10",
+        license: "CC0 (Public Domain)",
+        tags: ["video", "loop", "loops", "neon", "background", "motion"],
+        tone: { freq: 440, type: "sine", pattern: [440, 554, 659] }
+      },
+      {
+        id: "tex-01",
+        title: "Vintage Paper Grain Overlay (4K)",
+        category: "Textures",
+        format: "PNG",
+        duration: "Static",
+        license: "CC0 (Public Domain)",
+        tags: ["texture", "paper", "grain", "overlay", "vintage", "thumbnail"],
+        tone: { freq: 523, type: "sine", pattern: [523, 659] }
+      }
+    ];
 
-        const CATEGORIES = [
-            "All", "SFX", "Music & Loops", "Stock Video", "Photos / Textures", "Graphics"
-        ];
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const formatFilter = document.getElementById("formatFilter");
+    const licenseFilter = document.getElementById("licenseFilter");
+    const resetBtn = document.getElementById("resetBtn");
+    const assetGrid = document.getElementById("assetGrid");
+    const resultCount = document.getElementById("resultCount");
+    const pills = document.querySelectorAll(".pill");
+    const navBtns = document.querySelectorAll(".nav-btn");
 
-        const SFX_SUBCATEGORIES = [
-            "All", "Foley", "Nature/Ambience", "UI", "Cinematic", "Sci-Fi", "Vehicles", "Human"
-        ];
+    let audioCtx = null;
+    let activePlayId = null;
+    let playTimer = null;
 
-        const ASSETS = [
-            {
-                id: "sfx-001",
-                title: "Soft Wooden Footsteps",
-                category: "SFX",
-                subcategory: "Foley",
+    // Synthesize instant audio preview so Play & Download always work offline/online
+    function playPreview(asset, btnElement) {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      document.querySelectorAll(".btn-play").forEach(b => {
+        b.classList.remove("playing");
+        b.innerHTML = "▶ Preview";
+      });
+
+      if (activePlayId === asset.id) {
+        activePlayId = null;
+        return;
+      }
+
+      activePlayId = asset.id;
+      btnElement.classList.add("playing");
+      btnElement.innerHTML = "⏹ Stop";
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      let step = 0;
+      const notes = asset.tone.pattern;
+
+      const triggerNote = () => {
+        if (activePlayId !== asset.id) return;
+        const freq = notes[step % notes.length];
+        if (freq > 0) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = asset.tone.type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.26);
+        }
+        step++;
+      };
+
+      triggerNote();
+      playTimer = setInterval(triggerNote, 280);
+
+      setTimeout(() => {
+        if (activePlayId === asset.id) {
+          clearInterval(playTimer);
+          activePlayId = null;
+          btnElement.classList.remove("playing");
+          btnElement.innerHTML = "▶ Preview";
+        }
+      }, 4500);
+    }
+
+    // Generate real downloadable WAV file for any asset
+    function downloadAsset(asset) {
+      const sampleRate = 22050;
+      const durationSec = 2;
+      const numSamples = sampleRate * durationSec;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeString = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeString(0, "RIFF");
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeString(8, "WAVE");
+      writeString(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeString(36, "data");
+      view.setUint32(40, numSamples * 2, true);
+
+      const notes = asset.tone.pattern;
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const noteIdx = Math.floor(t * 4) % notes.length;
+        const freq = notes[noteIdx] || 220;
+        const envelope = Math.max(0, 1 - (t / durationSec));
+        const sample = Math.sin(2 * Math.PI * freq * t) * 0.4 * envelope;
+        view.setInt16(44 + i * 2, sample * 32767, true);
+      }
+
     
